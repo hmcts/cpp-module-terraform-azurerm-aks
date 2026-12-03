@@ -197,6 +197,16 @@ resource "azurerm_kubernetes_cluster_node_pool" "main" {
   max_pods               = var.worker_agents_max_pods
   enable_host_encryption = var.worker_enable_host_encryption
   tags                   = merge(var.tags, var.worker_agents_tags)
+
+  dynamic "upgrade_settings" {
+    for_each = var.worker_upgrade_settings == null ? [] : [var.worker_upgrade_settings]
+    content {
+      max_surge                     = upgrade_settings.value.max_surge
+      drain_timeout_in_minutes      = upgrade_settings.value.drain_timeout_in_minutes
+      node_soak_duration_in_minutes = upgrade_settings.value.node_soak_duration_in_minutes
+    }
+  }
+
   lifecycle {
     ignore_changes = [tags["created_by"], tags["created_time"]]
   }
