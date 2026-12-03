@@ -414,8 +414,8 @@ variable "worker_upgrade_settings" {
   description = "(Optional) Upgrade settings for the Worker Node Pool. When null no upgrade_settings block is created, which leaves the pool with the AKS defaults. Set this only where the pool already has values in Azure, because removing drain_timeout_in_minutes from a pool that has it forces the pool to be replaced."
   type = object({
     max_surge                     = string
-    drain_timeout_in_minutes      = optional(number)
-    node_soak_duration_in_minutes = optional(number)
+    drain_timeout_in_minutes      = number
+    node_soak_duration_in_minutes = number
   })
   default = null
 }
